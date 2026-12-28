@@ -1,0 +1,387 @@
+/* Floating Corner Actions (replaces top navbar) */
+.welcome-corner-actions {
+  position: fixed;
+  top: 22px;
+  right: 24px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.welcome-corner-link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(12, 16, 23, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.welcome-corner-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.app-logout-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(12, 16, 23, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.app-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.85);
+  border-color: rgba(239, 68, 68, 0.9);
+  transform: translateY(-1px);
+}
+
+/* Full-Bleed Welcome Hero */
+.welcome-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 24px 40px;
+  background: #090d12;
+}
+
+.welcome-bg-wrap {
+  position: absolute;
+  inset: -2%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.welcome-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.welcome-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      to top,
+      rgba(6, 9, 14, 0.86) 0%,
+      rgba(6, 9, 14, 0.42) 45%,
+      rgba(6, 9, 14, 0.22) 100%
+    ),
+    radial-gradient(
+      circle at 65% 22%,
+      rgba(255, 140, 40, 0.16) 0%,
+      transparent 55%
+    );
+  pointer-events: none;
+}
+
+/* Floating ember glow */
+.welcome-ember-glow {
+  position: absolute;
+  top: 8%;
+  right: 16%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 138, 36, 0.34) 0%, transparent 70%);
+  filter: blur(36px);
+  z-index: 1;
+  pointer-events: none;
+  animation: emberPulse 4s ease-in-out infinite alternate;
+}
+
+/* Animated diagonal missiles / meteors in the upper sky */
+.welcome-meteor {
+  position: absolute;
+  width: 280px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 120, 20, 0) 0%,
+    rgba(251, 146, 60, 0.7) 45%,
+    rgba(254, 215, 170, 0.95) 82%,
+    #ffffff 100%
+  );
+  box-shadow:
+    0 0 18px rgba(249, 115, 22, 0.85),
+    0 0 36px rgba(234, 88, 12, 0.55);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.welcome-meteor::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fed7aa 45%, #f97316 85%, transparent 100%);
+  box-shadow:
+    0 0 16px 6px rgba(251, 146, 60, 0.9),
+    0 0 32px 12px rgba(234, 88, 12, 0.55);
+}
+
+.welcome-meteor--1 {
+  top: -30px;
+  left: 8%;
+  width: 310px;
+  height: 6px;
+  animation: meteorFall 4.8s linear infinite;
+}
+
+.welcome-meteor--2 {
+  top: -50px;
+  left: 44%;
+  width: 340px;
+  height: 6px;
+  animation: meteorFall 6.2s linear infinite;
+  animation-delay: 1.8s;
+}
+
+.welcome-meteor--3 {
+  top: -20px;
+  left: 70%;
+  width: 240px;
+  height: 5px;
+  animation: meteorFall 5.4s linear infinite;
+  animation-delay: 3.4s;
+}
+
+/* Transparent Floating Welcome Content (No Box) */
+.welcome-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 540px;
+  padding: 16px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #ffffff;
+  text-align: center;
+  animation: welcomeCardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fdba74;
+  background: rgba(251, 146, 60, 0.14);
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.welcome-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fb923c;
+  box-shadow: 0 0 8px #fb923c;
+  animation: dotPulse 1.8s ease-in-out infinite;
+}
+
+.welcome-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.4vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+}
+
+.welcome-title-accent {
+  background: linear-gradient(90deg, #ffffff 0%, #fed7aa 55%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.welcome-subtitle {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.welcome-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.welcome-pill {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 11px;
+  border-radius: 8px;
+}
+
+.welcome-pill--role {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #fed7aa;
+}
+
+.welcome-profile-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.welcome-input {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 0 14px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.welcome-input:focus {
+  border-color: #fb923c;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.welcome-save-btn {
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.welcome-save-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4);
+}
+
+.welcome-message {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: #fdba74;
+}
+
+@keyframes meteorFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(-140px, -90px, 0) rotate(32deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.85;
+  }
+  75%, 100% {
+    opacity: 0;
+    transform: translate3d(380px, 240px, 0) rotate(32deg);
+  }
+}
+
+@keyframes emberPulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes welcomeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes navDrop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .welcome-page {
+    padding: 88px 18px 24px;
+  }
+
+  .welcome-card {
+    padding: 22px 20px;
+  }
+
+  .welcome-profile-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
